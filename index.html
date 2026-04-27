@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>WebAR Dynamic Target Compiler</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Import maps polyfill -->
+    <script async src="https://unpkg.com/es-module-shims@1.8.0/dist/es-module-shims.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- MediaPipe Selfie Segmentation -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js"
+        crossorigin="anonymous"></script>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.147.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.147.0/examples/jsm/",
+            "mindar-compiler": "https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js",
+            "mindar-three": "https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js"
+        }
+    }
+    </script>
+</head>
+
+<body>
+    <div id="bg-3d-container"></div>
+    <canvas id="segmentation-canvas"></canvas>
+    <div id="ar-container"></div>
+
+    <div id="ui-layer" class="glass-panel">
+        <h1>UN MENSAJE PARA TI</h1>
+        <p class="instructions">
+            DE ALGUIEN QUE DESEA LO MEJOR.
+        </p>
+
+        <div class="input-group">
+            <label for="image-upload" class="custom-file-upload">
+                ESCANEAR IMAGEN
+            </label>
+            <input type="file" id="image-upload" accept="image/png, image/jpeg">
+        </div>
+
+        <div id="fallback-ui" class="hidden">
+            <p class="warning-text">El navegador bloqueó la carga en memoria. Descarga el archivo y cárgalo manualmente.
+            </p>
+            <button id="download-btn" class="btn">Descargar marcador.mind</button>
+            <label for="mind-upload" class="custom-file-upload btn-secondary">
+                Cargar marcador.mind
+            </label>
+            <input type="file" id="mind-upload" accept=".mind">
+        </div>
+
+        <div id="progress-container" class="hidden">
+            <div class="progress-bar">
+                <div id="progress-fill"></div>
+            </div>
+        </div>
+
+        <div id="hud">Esperando imagen...</div>
+    </div>
+
+    <div id="controls-layer" class="hidden">
+        <div id="ar-status-hud" class="glass-chip">Buscando marcador</div>
+        <div class="control-buttons">
+            <button id="stop-btn" class="btn btn-danger">Detener Cámara</button>
+            <button id="restart-btn" class="btn btn-secondary">Reiniciar</button>
+        </div>
+    </div>
+
+    <div id="festive-overlay" class="hidden">
+        <h2 class="festive-title">¡FELICIDADES!</h2>
+    </div>
+
+    <div id="black-screen" class="hidden">
+        <div class="loader-signal"></div>
+        <p class="sorpresa-text">Preparando sorpresa...</p>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
